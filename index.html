@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ✏️ EDIT: the browser tab title -->
+<title>WILLIAMS OPARA · ESSAYS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home">
+
+<!-- Background art layers -->
+<div id="bg" aria-hidden="true">
+  <div class="bg-layer" id="bg-stripes"></div>
+  <svg class="bg-star" style="left:6%;top:8%;width:26vmax;height:26vmax" viewBox="0 0 100 100">
+    <polygon points="50,0 60,35 98,35 68,57 78,94 50,72 22,94 32,57 2,35 40,35" fill="#000"/>
+  </svg>
+  <svg class="bg-star s2" style="right:4%;bottom:6%;width:34vmax;height:34vmax" viewBox="0 0 100 100">
+    <polygon points="50,0 60,35 98,35 68,57 78,94 50,72 22,94 32,57 2,35 40,35" fill="#fff"/>
+  </svg>
+  <!-- Optional per-screen background art: put your own images at
+       assets/menus/<screen>.jpg. Missing files fall back to the CSS stripes. -->
+  <img class="menu-art" id="art-essays" src="assets/menus/essays.jpg" alt=""
+       onload="document.body.classList.add('has-art-essays')" onerror="this.remove()">
+  <img class="menu-art" id="art-skills" src="assets/menus/skills.jpg" alt=""
+       onload="document.body.classList.add('has-art-skills')" onerror="this.remove()">
+
+
+  <div class="bg-layer" id="bg-halftone"></div>
+  <div class="bg-layer" id="bg-vignette"></div>
+</div>
+<div id="slash" aria-hidden="true"></div>
+
+<!-- Home live background: full-frame 4K, mirrored. Swap the file at assets/video/home.mp4 -->
+<video id="art-home" autoplay muted loop playsinline preload="auto"
+       onloadeddata="document.body.classList.add('has-art-home')">
+  <source src="assets/video/home.mp4" type="video/mp4">
+</video>
+<div id="home-scrim" aria-hidden="true"></div>
+
+<!-- Contact live background: full-frame 4K. Swap the file at assets/video/contact.mp4 -->
+<video id="art-contact" autoplay muted loop playsinline preload="auto"
+       onloadeddata="document.body.classList.add('has-art-contact')">
+  <source src="assets/video/contact.mp4" type="video/mp4">
+</video>
+<div id="contact-scrim" aria-hidden="true"></div>
+
+<!-- Screen transition wipe -->
+<div id="wipe" aria-hidden="true">
+  <div class="pane p3"></div>
+  <div class="pane p2"></div>
+  <div class="pane p1"></div>
+  <div class="flash"></div>
+</div>
+
+<!-- Custom animated cursor + select sound -->
+<div id="cursor" aria-hidden="true"></div>
+<audio id="sfx-select" src="assets/sfx/select.mp3" preload="auto"></audio>
+<!-- Background music: plays across the whole site. Swap the file at assets/audio/music.mp3 -->
+<audio id="bg-music" src="assets/audio/music.mp3" loop preload="auto"></audio>
+<button id="audio-toggle" aria-label="Mute sound">🔊</button>
+
+<div id="shell">
+  <div id="hud-top">
+    <!-- ✏️ EDIT: top-left and top-right tags -->
+    <div class="hud-tag">Portfolio // WILLIAMS OPARA</div>
+    <div class="hud-tag alt">UNITED STATES · COMPUTER ENGINEERING</div>
+  </div>
+
+  <div id="stage">
+
+    <!-- HOME -->
+    <section class="screen active" id="screen-home" aria-label="Main menu">
+      <div id="intro-eyebrow">Hey there! I am</div>
+      <!-- ✏️ EDIT: your name, one word per line -->
+      <h1 id="big-name">
+        <span class="ransom" data-ransom="WILLIAMS" data-style="w..b.b.w"></span>
+        <span class="ransom" data-ransom="OPARA" data-style=".b.w."></span>
+      </h1>
+      <!-- ✏️ EDIT: a short intro -->
+      <p id="tagline">
+        I am a Computer Engineering major from Port Harcourt, Nigeria, and a sophomore at
+        Howard University. I have a strong passion for cybersecurity and aspire to combine it
+        with the power of artificial intelligence to achieve breakthroughs in the technology
+        landscape. Aside from that, I’m deeply involved in leadership, teamwork, and community
+        service, because I believe change can only happen in dynamic, collaborative
+        environments. I am committed to developing technologies that uplift and empower
+        others, and I’m excited to collaborate on innovations that make a lasting impact.
+        I also like to write essays in my spare time, and with help from my GOATED teacher
+        Mrs Mika, I have written some pretty good ones, if I do say so myself.
+      </p>
+      <nav id="menu" aria-label="Sections">
+        <button class="menu-item sel" data-target="essays">
+          <span class="ransom" data-ransom="ESSAYS" data-style="w.rb.b"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="skills">
+          <span class="ransom" data-ransom="SKILLS"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="about">
+          <span class="ransom" data-ransom="ABOUT"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="contact">
+          <span class="ransom" data-ransom="CONTACT"></span><span class="cursor-mark">◀</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ESSAYS (cards are built from js/model.js) -->
+    <section class="screen sub" id="screen-essays" aria-label="Essays">
+      <div class="screen-head"><span class="ransom" data-ransom="ESSAYS" data-style="w.rb.b"></span></div>
+      <button class="back-hint" data-back>ESC · Back</button>
+      <div class="grid-label" id="feat-label"><span class="bar"></span>Featured</div>
+      <div id="feat-grid" class="grid"></div>
+      <div class="grid-label" id="all-label"><span class="bar"></span>More essays</div>
+      <div id="essay-grid" class="grid"></div>
+    </section>
+
+    <!-- READING VIEW (filled in when an essay is opened) -->
+    <section class="screen sub" id="screen-reader" aria-label="Essay">
+      <button class="back-hint" data-back>ESC · All essays</button>
+      <div class="paper reader" id="reader"></div>
+    </section>
+
+    <!-- SKILLS (built from js/model.js) -->
+    <section class="screen sub" id="screen-skills" aria-label="Skills">
+      <div class="screen-head"><span class="ransom" data-ransom="SKILLS"></span></div>
+      <button class="back-hint" data-back>ESC · Back</button>
+      <div id="skills-body"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="screen sub align-right" id="screen-about" aria-label="About">
+      <div class="screen-head"><span class="ransom" data-ransom="ABOUT"></span></div>
+      <button class="back-hint" data-back>ESC · Back</button>
+
+      <div class="paper">
+        <!-- ✏️ EDIT: add your photo at assets/me.jpg (hidden if missing) -->
+        <figure class="about-photo">
+          <img src="assets/me.jpg" alt="Williams Opara" onerror="this.closest('figure').remove()">
+          <figcaption>WILLIAMS · HOWARD U</figcaption>
+        </figure>
+
+        <!-- ✏️ EDIT: your bio. Wrap key phrases in <strong class="about-highlight">…</strong> -->
+        <p class="quote">
+          I'm Williams Opara, a
+          <strong class="about-highlight">Computer Engineering sophomore at Howard University</strong>
+          from Port Harcourt, Nigeria, who also happens to love writing essays.
+        </p>
+        <br>
+        <p>
+          My first major paper,
+          <strong class="about-highlight">“What Happens When You Vote a Racist for President,”</strong>
+          tells the story of earning a full scholarship to Howard and then being stopped at the
+          visa interview by a travel ban that covered Nigeria. It's about what it feels like to be
+          judged by a list instead of by who you are, and it puts my experience next to Patrisse
+          Cullors's account in <em>When They Call You a Terrorist</em>.
+        </p>
+        <br>
+        <p>
+          My second,
+          <strong class="about-highlight">“This Action Will Have Consequences,”</strong>
+          argues that <em>Life is Strange</em> changed how games portray queer relationships by
+          building its story on intimacy instead of fan service, and pushes back on critics who
+          missed what the game was trying to say.
+        </p>
+        <br>
+        <p>
+          Both were written for ENGW 103 with
+          <strong class="about-highlight">Dr. Mika Turim-Nygren</strong>,
+          and a third paper is on the way.
+        </p>
+        <br>
+        <p>
+          Outside of writing, I'm on the
+          <strong class="about-highlight">Dean's List</strong>
+          as a Presidential Merit Scholar. I've worked as a data insights extern for Beats by Dre,
+          teach college algebra to high school students as a NEON Teaching Fellow, and led
+          engineering activities for kids at NSBE SEEK. I build things too, like
+          <strong class="about-highlight">TutorLink</strong>, a peer tutoring platform for Howard
+          students, and an FPGA launch-control system in Verilog.
+        </p>
+        <br>
+        <p class="about-quote">
+          <strong>“I wish I could stay in this moment forever, but then it wouldn't be a moment.”</strong>
+          <br>— Max Caulfield, <em>Life is Strange</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="screen sub align-right" id="screen-contact" aria-label="Contact">
+      <div class="screen-head"><span class="ransom" data-ransom="CONTACT"></span></div>
+      <button class="back-hint" data-back>ESC · Back</button>
+      <div class="paper contact-intro">
+        <!-- ✏️ EDIT: your contact blurb -->
+        <p>I'm open to <strong>internships in software engineering</strong>, and just
+        meeting new people! Send me a message below or find me here:</p>
+      </div>
+      <div class="contact-list">
+        <!-- ✏️ EDIT: your links (delete any you don't want) -->
+        <a class="contact-chip" href="mailto:williamsuopara@gmail.com"><span>Email ✉</span></a>
+        <a class="contact-chip" href="https://www.linkedin.com/in/ugonna-opara-77b05b381" target="_blank" rel="noopener"><span>LinkedIn ↗</span></a>
+        <a class="contact-chip" href="assets/Williams_Opara_Resume.pdf" download="Williams_Opara_Resume.pdf"><span>CV ⬇</span></a>
+      </div>
+
+      <!-- Message form: relayed to the email set in js/model.js (contactEmail) -->
+      <form id="contact-form" class="paper" novalidate>
+        <div class="form-head">Send me a message</div>
+        <label class="field">
+          <span>Name</span>
+          <input type="text" name="name" required maxlength="100" autocomplete="name">
+        </label>
+        <label class="field">
+          <span>Your email</span>
+          <input type="email" name="email" required maxlength="150" autocomplete="email">
+        </label>
+        <label class="field">
+          <span>Message</span>
+          <textarea name="message" required rows="5" maxlength="3000"></textarea>
+        </label>
+        <!-- honeypot: bots fill this, humans never see it -->
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off"
+               style="position:absolute;left:-5000px" aria-hidden="true">
+        <div class="form-foot">
+          <button type="submit" class="cv-btn form-send"><span>Send it ➤</span></button>
+          <div id="form-status" role="status"></div>
+        </div>
+      </form>
+      <p class="credit">Design adapted from Numal Das's Persona-style portfolio.</p>
+    </section>
+
+  </div>
+
+  <div id="hud-bottom">
+    <span><span class="key">↑↓</span>Select</span>
+    <span><span class="key">Enter</span>Confirm</span>
+    <span><span class="key">Esc</span>Back</span>
+    <span id="now-playing">♪ Click anywhere to start the music</span>
+    <span style="margin-left:auto;opacity:.8" id="clock"></span>
+  </div>
+</div>
+
+<!-- MVC: model = data, view = DOM, controller = events -->
+<script src="js/model.js" defer></script>
+<script src="js/view.js" defer></script>
+<script src="js/controller.js" defer></script>
+</body>
+</html>
